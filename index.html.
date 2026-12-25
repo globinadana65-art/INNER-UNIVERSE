@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="INNER UNIVERSE" />
+  <title>INNER UNIVERSE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #141f19;
+      --bg-card: #1d2b23;
+      --bg-card-soft: #24352b;
+      --olive: #6f7f5f;
+      --gold: #c9ae72;
+      --gold-soft: rgba(201, 174, 114, 0.16);
+      --cream: #f4efe6;
+      --beige: #d9cfb8;
+      --muted: #a6b0a3;
+      --border: rgba(217, 207, 184, 0.14);
+      --danger-soft: rgba(196, 128, 108, 0.18);
+      --danger-text: #e3a794;
+      --radius: 18px;
+      --nav-h: 74px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(201, 174, 114, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(111, 127, 95, 0.12), transparent 40%),
+        linear-gradient(180deg, #101914 0%, #141f19 50%, #0f1713 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 20px);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(16, 25, 20, 0.78);
+      border-bottom: 1px solid var(--border);
+      padding: calc(env(safe-area-inset-top) + 12px) 18px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.28rem;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .icon-btn {
+      background: var(--bg-card-soft);
+      color: var(--beige);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    .view { display: none; animation: fadeIn 0.28s ease; }
+    .view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: linear-gradient(160deg, rgba(29,43,35,0.92), rgba(22,33,27,0.92));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      margin: 0 0 10px;
+      color: var(--cream);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .muted { color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+    .gold-text { color: var(--gold); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(201,174,114,0.2), transparent 45%),
+        linear-gradient(145deg, #1e2f26 0%, #16221c 100%);
+    }
+
+    .hero::after {
+      content: "☾";
+      position: absolute;
+      right: 18px;
+      top: 10px;
+      font-size: 3.4rem;
+      color: rgba(201, 174, 114, 0.14);
+      pointer-events: none;
+    }
+
+    .hero h1 { margin: 0 0 4px; font-size: 1.9rem; color: var(--cream); }
+    .date-line { font-size: 0.85rem; color: var(--beige); opacity: 0.9; margin-bottom: 14px; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-pill {
+      background: rgba(16, 25, 20, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .stat-label { font-size: 0.7rem; color: var(--muted); margin-top: 3px; }
+
+    .btn {
+      background: var(--gold);
+      color: #16201a;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--beige);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border: 1px solid rgba(227,167,148,0.28);
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-block { width: 100%; }
+
+    .daily-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.32rem;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--cream);
+      margin: 8px 0;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(201,174,114,0.28);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--beige);
+      margin: 12px 0 5px;
+    }
+
+    input[type="text"], input[type="date"], input[type="number"], select, textarea {
+      width: 100%;
+      background: rgba(16, 25, 20, 0.72);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    textarea { min-height: 74px; resize: vertical; line-height: 1.45; }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(201, 174, 114, 0.55);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: rgba(16, 25, 20, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    .check-row label {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--cream);
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .cal-head {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 11px;
+      background: rgba(16, 25, 20, 0.55);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      color: var(--beige);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .cal-day.empty { background: transparent; border: none; cursor: default; }
+    .cal-day.has-entry { border-color: var(--gold); color: var(--gold); }
+    .cal-day.sober { background: rgba(111, 127, 95, 0.28); border-color: rgba(111, 127, 95, 0.7); color: var(--cream); }
+    .cal-day.drank { background: rgba(196, 128, 108, 0.25); border-color: rgba(227, 167, 148, 0.6); color: var(--cream); }
+    .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--gold); }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding: 8px 6px calc(env(safe-area-inset-bottom) + 6px);
+      background: rgba(14, 22, 17, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    .nav-btn .ico { font-size: 1.2rem; line-height: 1; }
+    .nav-btn.active { color: var(--gold); }
+
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .sub-tabs::-webkit-scrollbar { display: none; }
+
+    .sub-tab {
+      white-space: nowrap;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .item-card {
+      background: rgba(16, 25, 20, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 110px;
+      padding-top: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+    }
+
+    .bar {
+      width: 100%;
+      max-width: 24px;
+      background: linear-gradient(180deg, var(--gold), var(--olive));
+      border-radius: 6px 6px 0 0;
+      min-height: 4px;
+      transition: height 0.3s ease;
+    }
+
+    .bar-lbl { font-size: 0.65rem; color: var(--muted); margin-top: 5px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 16px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #141f19;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-title">INNER UNIVERSE</div>
+      <div class="brand-sub">Особистий простір гармонії</div>
+    </div>
+    <button class="icon-btn" onclick="openBackupModal()">Резервна копія</button>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div class="card hero">
+        <h1>Вітаю у твоєму просторі</h1>
+        <div class="date-line" id="home-date"></div>
+        <div class="stats-row">
+          <div class="stat-pill">
+            <div class="stat-num" id="stat-journal-days">0</div>
+            <div class="stat-label">днів у щоденнику</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-num" id="stat-sober-streak">0</div>
+            <div class="stat-label">днів без алкоголю</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-num" id="stat-books-done">0</div>
+            <div class="stat-label">прочитано книг</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Картка дня</span>
+          <span class="tag" id="card-theme">Спокій</span>
+        </div>
+        <div class="daily-quote" id="card-quote"></div>
+        <div class="muted" id="card-author" style="margin-bottom:10px;"></div>
+        <div style="font-size:0.86rem; color:var(--beige); margin-bottom:6px;">
+          <strong>Питання для роздумів:</strong> <span id="card-question"></span>
+        </div>
+        <div style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
+          <strong>Невелика практика:</strong> <span id="card-practice"></span>
+        </div>
+        <button class="btn-outline" onclick="nextInspirationCard()">Нова картка</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>М’які рекомендації на сьогодні</span></div>
+        <div id="daily-recs" class="muted"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Практики на сьогодні</span>
+          <button class="btn-outline" style="padding:5px 10px; font-size:0.76rem;" onclick="switchView('practices')">Усі практики</button>
+        </div>
+        <div id="home-practices"></div>
+        <button class="btn btn-block" style="margin-top:10px;" onclick="switchView('journal')">Зробити запис у щоденник</button>
+      </div>
+    </section>
+
+    <!-- JOURNAL -->
+    <section id="view-journal" class="view">
+      <div class="card">
+        <div class="card-title">
+          <span>Особистий щоденник</span>
+          <button class="btn-outline" style="padding:5px 10px; font-size:0.78rem;" onclick="clearJournalForm()">Новий запис</button>
+        </div>
+        <label>Дата</label>
+        <input type="date" id="j-date" onchange="loadJournalForDate(this.value)" />
+
+        <div class="grid-2">
+          <div>
+            <label>Настрій (1–5)</label>
+            <select id="j-mood">
+              <option value="5">5 — Спокій і світло</option>
+              <option value="4">4 — Добре, рівно</option>
+              <option value="3" selected>3 — Нейтрально</option>
+              <option value="2">2 — Втомлено / сумно</option>
+              <option value="1">1 — Важко на душі</option>
+            </select>
+          </div>
+          <div>
+            <label>Енергія (1–5)</label>
+            <select id="j-energy">
+              <option value="5">5 — Багато сил</option>
+              <option value="4">4 — Достатньо</option>
+              <option value="3" selected>3 — Середньо</option>
+              <option value="2">2 — Низька</option>
+              <option value="1">1 — Виснаження</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Емоційний стан</label>
+        <input type="text" id="j-emotion" placeholder="Наприклад: вдячність, тривога, тиша..." />
+
+        <label>Що я сьогодні робила для тіла</label>
+        <input type="text" id="j-body" placeholder="Прогулянка, розтяжка, сон, вода..." />
+
+        <label>Що я робила для духовного розвитку</label>
+        <input type="text" id="j-spirit" placeholder="Молитва, тиша, споглядання..." />
+
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="check-row"><label><input type="checkbox" id="j-meditation" /> Медитація / йога</label></div>
+          <div class="check-row"><label><input type="checkbox" id="j-reading" /> Читання</label></div>
+          <div class="check-row"><label><input type="checkbox" id="j-nature" /> Природа</label></div>
+          <div class="check-row"><label><input type="checkbox" id="j-gratitude" /> Молитва / вдячність</label></div>
+        </div>
+
+        <label>Що мене сьогодні порадувало</label>
+        <textarea id="j-joy"></textarea>
+
+        <label>Що мене засмутило</label>
+        <textarea id="j-sad"></textarea>
+
+        <label>Думки, які хочу зберегти</label>
+        <textarea id="j-thoughts"></textarea>
+
+        <label>Що я зрозуміла про себе сьогодні</label>
+        <textarea id="j-insight"></textarea>
+
+        <label>Вільний простір</label>
+        <textarea id="j-free" style="min-height:100px;"></textarea>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <button class="btn" onclick="saveJournalEntry()">Зберегти запис</button>
+          <button class="btn-danger" onclick="deleteJournalEntry()">Видалити дату</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Календар записів</span></div>
+        <div id="journal-calendar"></div>
+      </div>
+    </section>
+
+    <!-- ALCOHOL -->
+    <section id="view-alcohol" class="view">
+      <div class="card">
+        <div class="card-title"><span>Календар усвідомленості (алкоголь)</span></div>
+        <p class="muted" style="margin-top:0;">
+          Тут немає покарань і сорому. Кожна відмітка — це спосіб краще зрозуміти власні потреби та тригери.
+        </p>
+        <div class="stats-row" style="margin-bottom:14px;">
+          <div class="stat-pill">
+            <div class="stat-num" id="alc-sober-count">0</div>
+            <div class="stat-label">днів без</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-num" id="alc-drank-count">0</div>
+            <div class="stat-label">днів із вживанням</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-num" id="alc-month-count">0</div>
+            <div class="stat-label">за цей місяць</div>
+          </div>
+        </div>
+        <div id="alcohol-calendar"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Запис за дату</span></div>
+        <label>Дата</label>
+        <input type="date" id="a-date" onchange="loadAlcoholForDate(this.value)" />
+
+        <label>Статус дня</label>
+        <select id="a-status">
+          <option value="sober">Без алкоголю</option>
+          <option value="drank">Було вживання</option>
+        </select>
+
+        <div class="grid-2">
+          <div>
+            <label>Вид напою</label>
+            <input type="text" id="a-drink" placeholder="Вино, пиво..." />
+          </div>
+          <div>
+            <label>Приблизна кількість</label>
+            <input type="text" id="a-amount" placeholder="1 келих..." />
+          </div>
+        </div>
+
+        <label>Обставини</label>
+        <input type="text" id="a-context" placeholder="Зустріч, вечір удома..." />
+
+        <label>Емоційний стан до вживання</label>
+        <input type="text" id="a-mood-before" placeholder="Втома, напруга, радість..." />
+
+        <label>Причина або тригер</label>
+        <input type="text" id="a-trigger" />
+
+        <label>Як почувалася наступного дня</label>
+        <textarea id="a-next-day"></textarea>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <button class="btn" onclick="saveAlcoholEntry()">Зберегти</button>
+          <button class="btn-danger" onclick="deleteAlcoholEntry()">Очистити дату</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICES & FASTS -->
+    <section id="view-practices" class="view">
+      <div class="sub-tabs">
+        <button class="sub-tab active" onclick="switchSubTab(this, 'sub-practices')">Практики</button>
+        <button class="sub-tab" onclick="switchSubTab(this, 'sub-fasts')">Добровільні пости</button>
+      </div>
+
+      <div id="sub-practices">
+        <div class="card">
+          <div class="card-title"><span>Трекер практик</span></div>
+          <label>Дата</label>
+          <input type="date" id="p-date" onchange="renderPractices()" />
+          <div id="practices-list" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Додати власну практику</span></div>
+          <div class="grid-2">
+            <div>
+              <label>Назва</label>
+              <input type="text" id="new-practice-name" placeholder="Наприклад: Чайна пауза" />
+            </div>
+            <div>
+              <label>Категорія</label>
+              <select id="new-practice-cat">
+                <option value="spirituality">Духовність</option>
+                <option value="body">Фізичне тіло</option>
+                <option value="self">Самопізнання</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-block" style="margin-top:12px;" onclick="addCustomPractice()">Додати</button>
+        </div>
+      </div>
+
+      <div id="sub-fasts" style="display:none;">
+        <div class="card">
+          <div class="card-title"><span>Календар добровільних постів</span></div>
+          <p class="muted" style="margin-top:0;">
+            Добровільні обмеження — це про ясність розуму й турботу, а не про голодування чи шкоду здоров’ю.
+          </p>
+          <label>Тип посту</label>
+          <select id="f-type">
+            <option value="Інформаційний піст">Інформаційний піст</option>
+            <option value="Відмова від алкоголю">Відмова від алкоголю</option>
+            <option value="Піст від соціальних мереж">Піст від соціальних мереж</option>
+            <option value="Піст від імпульсивних покупок">Піст від імпульсивних покупок</option>
+            <option value="Піст від іншої звички">Піст від іншої звички</option>
+            <option value="Власний тип">Власний тип</option>
+          </select>
+          <div class="grid-2">
+            <div>
+              <label>Дата початку</label>
+              <input type="date" id="f-start" />
+            </div>
+            <div>
+              <label>Тривалість (днів)</label>
+              <input type="number" id="f-days" min="1" value="7" />
+            </div>
+          </div>
+          <label>Мета та намір</label>
+          <input type="text" id="f-goal" placeholder="Повернути спокій, зосередженість..." />
+          <button class="btn btn-block" style="margin-top:12px;" onclick="addFast()">Створити піст</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Мої пости</span></div>
+          <div id="fasts-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIBRARY & ANALYTICS -->
+    <section id="view-more" class="view">
+      <div class="sub-tabs">
+        <button class="sub-tab active" onclick="switchMoreTab(this, 'sub-library')">Бібліотека</button>
+        <button class="sub-tab" onclick="switchMoreTab(this, 'sub-stats')">Аналітика</button>
+      </div>
+
+      <div id="sub-library">
+        <div class="card">
+          <div class="card-title"><span>Моя бібліотека</span></div>
+          <div id="books-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Додати книгу</span></div>
+          <label>Назва</label>
+          <input type="text" id="b-title" />
+          <div class="grid-2">
+            <div>
+              <label>Автор</label>
+              <input type="text" id="b-author" />
+            </div>
+            <div>
+              <label>Напрямок</label>
+              <select id="b-cat">
+                <option value="Даосизм">Даосизм</option>
+                <option value="Буддизм">Буддизм</option>
+                <option value="Християнська містика">Християнська містика</option>
+                <option value="Філософія">Філософія</option>
+                <option value="Психологія">Психологія</option>
+                <option value="Самопізнання">Самопізнання</option>
+              </select>
+            </div>
+          </div>
+          <label>Нотатки</label>
+          <textarea id="b-notes"></textarea>
+          <button class="btn btn-block" style="margin-top:12px;" onclick="addBook()">Додати до списку</button>
+        </div>
+      </div>
+
+      <div id="sub-stats" style="display:none;">
+        <div class="card">
+          <div class="card-title"><span>Спостереження за змінами</span></div>
+          <p class="muted" style="margin-top:0;">
+            Духовний шлях не вимірюється балами. Ці цифри — лише м’яке дзеркало твого ритму.
+          </p>
+          <div class="stats-row" id="analytics-pills"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Динаміка настрою (останні 7 записів)</span></div>
+          <div class="bar-chart" id="mood-chart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Динаміка енергії (останні 7 записів)</span></div>
+          <div class="bar-chart" id="energy-chart"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchView('home', this)"><span class="ico">☾</span>Головна</button>
+    <button class="nav-btn" onclick="switchView('journal', this)"><span class="ico">✎</span>Щоденник</button>
+    <button class="nav-btn" onclick="switchView('alcohol', this)"><span class="ico">◌</span>Алкоголь</button>
+    <button class="nav-btn" onclick="switchView('practices', this)"><span class="ico">✦</span>Практики</button>
+    <button class="nav-btn" onclick="switchView('more', this)"><span class="ico">◫</span>Ще</button>
+  </nav>
+
+  <!-- BACKUP MODAL -->
+  <div class="modal-backdrop" id="backup-modal" onclick="if(event.target===this) closeBackupModal()">
+    <div class="modal">
+      <div class="card-title">
+        <span>Резервна копія даних</span>
+        <button class="icon-btn" onclick="closeBackupModal()">✕</button>
+      </div>
+      <p class="muted">Усі твої записи зберігаються локально на цьому пристрої. Зберігай копію, щоб нічого не загубилося.</p>
+      <button class="btn btn-block" style="margin-bottom:10px;" onclick="exportData()">Завантажити JSON-копію</button>
+      <label>Імпортувати JSON-файл</label>
+      <input type="file" accept="application/json" onchange="importData(event)" />
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'inner_universe_v1';
+    const todayISO = () => new Date().toISOString().slice(0, 10);
+
+    const DEFAULT_DATA = {
+      journal: {},
+      alcohol: {},
+      practices: {
+        spirituality: [
+          { id: 'sp-1', name: 'Молитва' },
+          { id: 'sp-2', name: 'Медитація' },
+          { id: 'sp-3', name: 'Практика вдячності' },
+          { id: 'sp-4', name: 'Споглядання' },
+          { id: 'sp-5', name: 'Час у тиші' },
+          { id: 'sp-6', name: 'Рефлексія' }
+        ],
+        body: [
+          { id: 'bd-1', name: 'Йога' },
+          { id: 'bd-2', name: 'Розтяжка' },
+          { id: 'bd-3', name: 'Прогулянка' },
+          { id: 'bd-4', name: 'Дихальні вправи' },
+          { id: 'bd-5', name: 'Повноцінний сон' },
+          { id: 'bd-6', name: 'Усвідомлене харчування' }
+        ],
+        self: [
+          { id: 'sf-1', name: 'Читання' },
+          { id: 'sf-2', name: 'Вивчення психології' },
+          { id: 'sf-3', name: 'Запис емоцій' },
+          { id: 'sf-4', name: 'Робота з особистими кордонами' },
+          { id: 'sf-5', name: 'Час без соцмереж' }
+        ]
+      },
+      practiceLogs: {},
+      fasts: [],
+      books: [
+        { id: 'bk-1', title: 'Дао де цзін', author: 'Лао-цзи', category: 'Даосизм', status: 'want', notes: '' },
+        { id: 'bk-2', title: 'Дгаммапада', author: 'Буддійська традиція', category: 'Буддизм', status: 'want', notes: '' },
+        { id: 'bk-3', title: 'Етика', author: 'Бенедикт Спіноза', category: 'Філософія', status: 'want', notes: '' },
+        { id: 'bk-4', title: 'Посібник з життя', author: 'Епіктет', category: 'Філософія', status: 'want', notes: '' },
+        { id: 'bk-5', title: 'Мир у кожному кроці', author: 'Тит Нат Хан', category: 'Буддизм', status: 'want', notes: '' },
+        { id: 'bk-6', title: 'Хмара незнання', author: 'Анонімний християнський містик', category: 'Християнська містика', status: 'want', notes: '' }
+      ]
+    };
+
+    const CARDS = [
+      { theme: 'Внутрішній спокій', quote: 'Природа не поспішає, але все встигається.', author: 'Приписують Лао-цзи', question: 'Де сьогодні я можу сповільнитися без почуття провини?', practice: 'Зроби 5 повільних видихів, довших за вдих.' },
+      { theme: 'Свобода', quote: 'Не події турбують людину, а її погляд на них.', author: 'Епіктет', question: 'Що зараз у зоні мого впливу, а що — поза нею?', practice: 'Запиши одну думку, яку готова відпустити сьогодні.' },
+      { theme: 'Усвідомленість', quote: 'Твій спокій починається там, де ти дозволяєш собі бути такою, як є.', author: 'Авторська фраза', question: 'Яку емоцію я сьогодні помітила першою?', practice: 'Побудь 5 хвилин у тиші без екранів.' },
+      { theme: 'Вдячність', quote: 'Тиха вдячність повертає серцю відчуття дому.', author: 'Авторська фраза', question: 'За яку одну дрібницю сьогодні хочеться сказати «дякую»?', practice: 'Назви вголос або запиши три теплі моменти дня.' },
+      { theme: 'Особисті кордони', quote: 'Дбати про свої межі — це форма любові, а не байдужості.', author: 'Авторська фраза', question: 'Де мені сьогодні варто м’яко сказати «ні» або «пізніше»?', practice: 'Перевір, чи достатньо тобі відпочинку сьогодні.' }
+    ];
+
+    const RECS_BODY = ['10 хвилин м’якої розтяжки', '20 хвилин прогулянки на свіжому повітрі', 'Склянка води й 5 глибоких вдихів біля вікна'];
+    const RECS_MIND = ['15 хвилин без телефону перед сном', 'Записати 3 думки, які зараз займають увагу', 'Прочитати 3–5 сторінок книги без поспіху'];
+    const RECS_SPIRIT = ['5 хвилин тиші та молитви', 'Записати 3 речі, за які ти вдячна сьогодні', 'Коротка пауза споглядання неба чи світла'];
+
+    let state = loadState();
+    let cardIdx = new Date().getDate() % CARDS.length;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        return { ...structuredClone(DEFAULT_DATA), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    function switchView(name, btn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      else {
+        const map = { home: 0, journal: 1, alcohol: 2, practices: 3, more: 4 };
+        document.querySelectorAll('.nav-btn')[map[name]]?.classList.add('active');
+      }
+      if (name === 'home') renderHome();
+      if (name === 'journal') { renderJournalCalendar(); loadJournalForDate(document.getElementById('j-date').value); }
+      if (name === 'alcohol') { renderAlcoholStats(); renderAlcoholCalendar(); loadAlcoholForDate(document.getElementById('a-date').value); }
+      if (name === 'practices') { renderPractices(); renderFasts(); }
+      if (name === 'more') { renderBooks(); renderAnalytics(); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchSubTab(btn, targetId) {
+      btn.parentElement.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('sub-practices').style.display = targetId === 'sub-practices' ? 'block' : 'none';
+      document.getElementById('sub-fasts').style.display = targetId === 'sub-fasts' ? 'block' : 'none';
+    }
+
+    function switchMoreTab(btn, targetId) {
+      btn.parentElement.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('sub-library').style.display = targetId === 'sub-library' ? 'block' : 'none';
+      document.getElementById('sub-stats').style.display = targetId === 'sub-stats' ? 'block' : 'none';
+      if (targetId === 'sub-stats') renderAnalytics();
+    }
+
+    function renderCard() {
+      const c = CARDS[cardIdx];
+      document.getElementById('card-theme').textContent = c.theme;
+      document.getElementById('card-quote').textContent = `«${c.quote}»`;
+      document.getElementById('card-author').textContent = c.author;
+      document.getElementById('card-question').textContent = c.question;
+      document.getElementById('card-practice').textContent = c.practice;
+    }
+
+    function nextInspirationCard() {
+      cardIdx = (cardIdx + 1) % CARDS.length;
+      renderCard();
+    }
+
+    function renderHome() {
+      const d = new Date();
+      document.getElementById('home-date').textContent = d.toLocaleDateString('uk-UA', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+      document.getElementById('stat-journal-days').textContent = Object.keys(state.journal).length;
+      document.getElementById('stat-sober-streak').textContent = Object.values(state.alcohol).filter(a => a.status === 'sober').length;
+      document.getElementById('stat-books-done').textContent = state.books.filter(b => b.status === 'done').length;
+
+      const idx = d.getDate() % 3;
+      document.getElementById('daily-recs').innerHTML = `
+        <div style="margin-bottom:6px;">🌿 <strong>Для тіла:</strong> ${RECS_BODY[idx]}</div>
+        <div style="margin-bottom:6px;">📖 <strong>Для свідомості:</strong> ${RECS_MIND[idx]}</div>
+        <div>✦ <strong>Для духу:</strong> ${RECS_SPIRIT[idx]}</div>
+      `;
+
+      const t = todayISO();
+      const log = state.practiceLogs[t] || [];
+      const sample = [...state.practices.spirituality.slice(0, 2), ...state.practices.body.slice(0, 2)];
+      document.getElementById('home-practices').innerHTML = sample.map(p => `
+        <div class="check-row">
+          <label><input type="checkbox" ${log.includes(p.id) ? 'checked' : ''} onchange="togglePractice('${t}', '${p.id}')" /> ${p.name}</label>
+        </div>
+      `).join('');
+      renderCard();
+    }
+
+    /* JOURNAL */
+    function loadJournalForDate(date) {
+      document.getElementById('j-date').value = date;
+      const e = state.journal[date] || {};
+      document.getElementById('j-mood').value = e.mood || '3';
+      document.getElementById('j-energy').value = e.energy || '3';
+      document.getElementById('j-emotion').value = e.emotion || '';
+      document.getElementById('j-body').value = e.body || '';
+      document.getElementById('j-spirit').value = e.spirit || '';
+      document.getElementById('j-meditation').checked = !!e.meditation;
+      document.getElementById('j-reading').checked = !!e.reading;
+      document.getElementById('j-nature').checked = !!e.nature;
+      document.getElementById('j-gratitude').checked = !!e.gratitude;
+      document.getElementById('j-joy').value = e.joy || '';
+      document.getElementById('j-sad').value = e.sad || '';
+      document.getElementById('j-thoughts').value = e.thoughts || '';
+      document.getElementById('j-insight').value = e.insight || '';
+      document.getElementById('j-free').value = e.free || '';
+    }
+
+    function clearJournalForm() {
+      loadJournalForDate(todayISO());
+    }
+
+    function saveJournalEntry() {
+      const date = document.getElementById('j-date').value || todayISO();
+      state.journal[date] = {
+        mood: document.getElementById('j-mood').value,
+        energy: document.getElementById('j-energy').value,
+        emotion: document.getElementById('j-emotion').value.trim(),
+        body: document.getElementById('j-body').value.trim(),
+        spirit: document.getElementById('j-spirit').value.trim(),
+        meditation: document.getElementById('j-meditation').checked,
+        reading: document.getElementById('j-reading').checked,
+        nature: document.getElementById('j-nature').checked,
+        gratitude: document.getElementById('j-gratitude').checked,
+        joy: document.getElementById('j-joy').value.trim(),
+        sad: document.getElementById('j-sad').value.trim(),
+        thoughts: document.getElementById('j-thoughts').value.trim(),
+        insight: document.getElementById('j-insight').value.trim(),
+        free: document.getElementById('j-free').value.trim()
+      };
+      saveState();
+      renderJournalCalendar();
+      toast('Запис збережено');
+    }
+
+    function deleteJournalEntry() {
+      const date = document.getElementById('j-date').value;
+      if (state.journal[date]) {
+        delete state.journal[date];
+        saveState();
+        loadJournalForDate(date);
+        renderJournalCalendar();
+        toast('Запис видалено');
+      }
+    }
+
+    function buildMonthCalendar(containerId, classFn, clickFn) {
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth();
+      const firstDay = new Date(y, m, 1);
+      const offset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const heads = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'];
+      let html = `<div class="muted" style="margin-bottom:6px;">${now.toLocaleDateString('uk-UA', { month: 'long', year: 'numeric' })}</div>`;
+      html += `<div class="cal-grid">` + heads.map(h => `<div class="cal-head">${h}</div>`).join('');
+      for (let i = 0; i < offset; i++) html += `<div class="cal-day empty"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const cls = [classFn(iso), iso === todayISO() ? 'today' : ''].join(' ');
+        html += `<div class="cal-day ${cls}" onclick="${clickFn}('${iso}')">${d}</div>`;
+      }
+      html += `</div>`;
+      document.getElementById(containerId).innerHTML = html;
+    }
+
+    function renderJournalCalendar() {
+      buildMonthCalendar('journal-calendar', iso => state.journal[iso] ? 'has-entry' : '', 'loadJournalForDate');
+    }
+
+    /* ALCOHOL */
+    function loadAlcoholForDate(date) {
+      document.getElementById('a-date').value = date;
+      const a = state.alcohol[date] || {};
+      document.getElementById('a-status').value = a.status || 'sober';
+      document.getElementById('a-drink').value = a.drink || '';
+      document.getElementById('a-amount').value = a.amount || '';
+      document.getElementById('a-context').value = a.context || '';
+      document.getElementById('a-mood-before').value = a.moodBefore || '';
+      document.getElementById('a-trigger').value = a.trigger || '';
+      document.getElementById('a-next-day').value = a.nextDay || '';
+    }
+
+    function saveAlcoholEntry() {
+      const date = document.getElementById('a-date').value || todayISO();
+      state.alcohol[date] = {
+        status: document.getElementById('a-status').value,
+        drink: document.getElementById('a-drink').value.trim(),
+        amount: document.getElementById('a-amount').value.trim(),
+        context: document.getElementById('a-context').value.trim(),
+        moodBefore: document.getElementById('a-mood-before').value.trim(),
+        trigger: document.getElementById('a-trigger').value.trim(),
+        nextDay: document.getElementById('a-next-day').value.trim()
+      };
+      saveState();
+      renderAlcoholStats();
+      renderAlcoholCalendar();
+      toast('Відмітку збережено');
+    }
+
+    function deleteAlcoholEntry() {
+      const date = document.getElementById('a-date').value;
+      if (state.alcohol[date]) {
+        delete state.alcohol[date];
+        saveState();
+        loadAlcoholForDate(date);
+        renderAlcoholStats();
+        renderAlcoholCalendar();
+        toast('Очищено');
+      }
+    }
+
+    function renderAlcoholStats() {
+      const entries = Object.entries(state.alcohol);
+      const sober = entries.filter(([, v]) => v.status === 'sober').length;
+      const drank = entries.filter(([, v]) => v.status === 'drank').length;
+      const ym = todayISO().slice(0, 7);
+      const thisMonth = entries.filter(([k]) => k.startsWith(ym)).length;
+      document.getElementById('alc-sober-count').textContent = sober;
+      document.getElementById('alc-drank-count').textContent = drank;
+      document.getElementById('alc-month-count').textContent = thisMonth;
+    }
+
+    function renderAlcoholCalendar() {
+      buildMonthCalendar('alcohol-calendar', iso => {
+        const a = state.alcohol[iso];
+        return a ? (a.status === 'sober' ? 'sober' : 'drank') : '';
+      }, 'loadAlcoholForDate');
+    }
+
+    /* PRACTICES */
+    function togglePractice(date, id) {
+      if (!state.practiceLogs[date]) state.practiceLogs[date] = [];
+      const arr = state.practiceLogs[date];
+      const idx = arr.indexOf(id);
+      if (idx > -1) arr.splice(idx, 1);
+      else arr.push(id);
+      saveState();
+      renderPractices();
+    }
+
+    function renderPractices() {
+      const date = document.getElementById('p-date').value || todayISO();
+      document.getElementById('p-date').value = date;
+      const log = state.practiceLogs[date] || [];
+      const labels = { spirituality: 'Духовність', body: 'Фізичне тіло', self: 'Самопізнання' };
+      let html = '';
+      for (const [cat, items] of Object.entries(state.practices)) {
+        html += `<div class="tag" style="margin:10px 0 8px;">${labels[cat]}</div>`;
+        html += items.map(p => `
+          <div class="check-row">
+            <label><input type="checkbox" ${log.includes(p.id) ? 'checked' : ''} onchange="togglePractice('${date}','${p.id}')" /> ${p.name}</label>
+          </div>
+        `).join('');
+      }
+      document.getElementById('practices-list').innerHTML = html;
+    }
+
+    function addCustomPractice() {
+      const name = document.getElementById('new-practice-name').value.trim();
+      const cat = document.getElementById('new-practice-cat').value;
+      if (!name) return;
+      state.practices[cat].push({ id: 'cp-' + Date.now(), name });
+      document.getElementById('new-practice-name').value = '';
+      saveState();
+      renderPractices();
+      toast('Практику додано');
+    }
+
+    /* FASTS */
+    function addFast() {
+      const type = document.getElementById('f-type').value;
+      const start = document.getElementById('f-start').value || todayISO();
+      const days = Math.max(1, parseInt(document.getElementById('f-days').value || '7', 10));
+      const goal = document.getElementById('f-goal').value.trim();
+      state.fasts.unshift({ id: 'f-' + Date.now(), type, start, days, goal });
+      document.getElementById('f-goal').value = '';
+      saveState();
+      renderFasts();
+      toast('Піст додано');
+    }
+
+    function deleteFast(id) {
+      state.fasts = state.fasts.filter(f => f.id !== id);
+      saveState();
+      renderFasts();
+    }
+
+    function renderFasts() {
+      const el = document.getElementById('fasts-list');
+      if (!state.fasts.length) {
+        el.innerHTML = `<div class="muted">Поки що немає активних постів.</div>`;
+        return;
+      }
+      el.innerHTML = state.fasts.map(f => `
+        <div class="item-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${f.type}</strong>
+            <button class="btn-danger" onclick="deleteFast('${f.id}')">Видалити</button>
+          </div>
+          <div class="muted" style="margin-top:4px;">Початок: ${f.start} · Тривалість: ${f.days} дн.</div>
+          ${f.goal ? `<div style="font-size:0.86rem; margin-top:4px;">Намір: ${f.goal}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    /* BOOKS */
+    function updateBookStatus(id, status) {
+      const b = state.books.find(x => x.id === id);
+      if (b) { b.status = status; saveState(); toast('Статус оновлено'); }
+    }
+
+    function deleteBook(id) {
+      state.books = state.books.filter(x => x.id !== id);
+      saveState();
+      renderBooks();
+    }
+
+    function addBook() {
+      const title = document.getElementById('b-title').value.trim();
+      const author = document.getElementById('b-author').value.trim();
+      const category = document.getElementById('b-cat').value;
+      const notes = document.getElementById('b-notes').value.trim();
+      if (!title) return;
+      state.books.push({ id: 'bk-' + Date.now(), title, author: author || 'Невідомо', category, status: 'want', notes });
+      document.getElementById('b-title').value = '';
+      document.getElementById('b-author').value = '';
+      document.getElementById('b-notes').value = '';
+      saveState();
+      renderBooks();
+      toast('Книгу додано');
+    }
+
+    function renderBooks() {
+      document.getElementById('books-list').innerHTML = state.books.map(b => `
+        <div class="item-card">
+          <div style="display:flex; justify-content:space-between; gap:8px; align-items:start;">
+            <div>
+              <strong>«${b.title}»</strong>
+              <div class="muted">${b.author} · ${b.category}</div>
+            </div>
+            <button class="btn-danger" style="padding:4px 8px;" onclick="deleteBook('${b.id}')">✕</button>
+          </div>
+          ${b.notes ? `<div style="font-size:0.82rem; color:var(--beige); margin-top:6px;">${b.notes}</div>` : ''}
+          <select style="margin-top:8px;" onchange="updateBookStatus('${b.id}', this.value)">
+            <option value="want" ${b.status === 'want' ? 'selected' : ''}>Хочу прочитати</option>
+            <option value="reading" ${b.status === 'reading' ? 'selected' : ''}>Читаю</option>
+            <option value="done" ${b.status === 'done' ? 'selected' : ''}>Прочитано</option>
+            <option value="reread" ${b.status === 'reread' ? 'selected' : ''}>Хочу перечитати</option>
+          </select>
+        </div>
+      `).join('');
+    }
+
+    /* ANALYTICS */
+    function renderAnalytics() {
+      const entries = Object.entries(state.journal).sort(([a], [b]) => a.localeCompare(b));
+      const totalPractices = Object.values(state.practiceLogs).reduce((acc, a) => acc + a.length, 0);
+      const medCount = Object.values(state.journal).filter(j => j.meditation).length;
+      const soberDays = Object.values(state.alcohol).filter(a => a.status === 'sober').length;
+
+      document.getElementById('analytics-pills').innerHTML = `
+        <div class="stat-pill"><div class="stat-num">${entries.length}</div><div class="stat-label">записів</div></div>
+        <div class="stat-pill"><div class="stat-num">${soberDays}</div><div class="stat-label">днів без алк.</div></div>
+        <div class="stat-pill"><div class="stat-num">${totalPractices}</div><div class="stat-label">практик</div></div>
+        <div class="stat-pill"><div class="stat-num">${medCount}</div><div class="stat-label">медитацій/йог</div></div>
+        <div class="stat-pill"><div class="stat-num">${state.books.filter(b => b.status === 'done').length}</div><div class="stat-label">книг прочитано</div></div>
+        <div class="stat-pill"><div class="stat-num">${state.fasts.length}</div><div class="stat-label">постів</div></div>
+      `;
+
+      const last7 = entries.slice(-7);
+      const renderChart = (id, key) => {
+        const el = document.getElementById(id);
+        if (!last7.length) { el.innerHTML = `<div class="muted">Додай записи у щоденник, щоб побачити графік.</div>`; return; }
+        el.innerHTML = last7.map(([date, val]) => {
+          const pct = (parseInt(val[key] || '3', 10) / 5) * 100;
+          return `<div class="bar-col"><div class="bar" style="height:${pct}%"></div><div class="bar-lbl">${date.slice(5)}</div></div>`;
+        }).join('');
+      };
+      renderChart('mood-chart', 'mood');
+      renderChart('energy-chart', 'energy');
+    }
+
+    /* BACKUP */
+    function openBackupModal() { document.getElementById('backup-modal').classList.add('open'); }
+    function closeBackupModal() { document.getElementById('backup-modal').classList.remove('open'); }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `inner-universe-backup-${todayISO()}.json`;
+      a.click();
+      toast('Копію завантажено');
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = { ...structuredClone(DEFAULT_DATA), ...JSON.parse(reader.result) };
+          saveState();
+          renderHome();
+          closeBackupModal();
+          toast('Дані відновлено');
+        } catch {
+          toast('Помилка файлу JSON');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* INIT */
+    document.getElementById('j-date').value = todayISO();
+    document.getElementById('a-date').value = todayISO();
+    document.getElementById('p-date').value = todayISO();
+    document.getElementById('f-start').value = todayISO();
+    renderHome();
+  </script>
+</body>
+</html>
